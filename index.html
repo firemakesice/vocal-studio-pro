@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23f43f5e%22/><text x=%2216%22 y=%2221%22 font-size=%2213%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>VS</text></svg>">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vocal Studio Pro — Full-Production Instrumental &amp; Vocal DAW</title>
@@ -1713,6 +1714,59 @@ body[data-skin="bandlab-dark"] .transport-bar { background: #15181f; }
   .bl-right { flex-wrap: nowrap; flex-shrink: 0; }
   .bl-project-name { width: 130px; }
 }
+
+
+/* ===== v2: clip editing, pitch controls, accounts ===== */
+.hidden { display: none !important; }
+.bl-clip-bar { position: absolute; z-index: 20; display: flex; align-items: center; gap: 4px; padding: 3px 6px; background: #1b1f29; border: 1px solid #3a4152; border-radius: 7px; box-shadow: 0 6px 18px rgba(0,0,0,.45); white-space: nowrap; max-width: calc(100% - 4px); overflow-x: auto; }
+.bl-clip-bar .btn { padding: 2px 7px; font-size: 11px; }
+.bl-clip-label { font-size: 11px; color: #cbd5e1; margin-right: 4px; }
+.pitch-ctl { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-2, #9aa4b8); white-space: nowrap; }
+.pitch-ctl input[type=range] { width: 70px; }
+.auth-slot { display: inline-flex; align-items: center; position: relative; }
+.btn-signin { background: #f43f5e; color: #fff; border-color: #f43f5e; font-weight: 600; }
+.auth-chip { position: relative; }
+.auth-chip-btn { display: inline-flex; align-items: center; gap: 6px; background: #1b1f29; border: 1px solid #3a4152; color: #e5e7eb; border-radius: 999px; padding: 2px 8px 2px 2px; cursor: pointer; font-size: 12px; max-width: 160px; }
+.auth-avatar { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; background: linear-gradient(135deg, #f43f5e, #a855f7); color: #fff; font-size: 10px; font-weight: 700; flex: none; }
+.auth-avatar[data-provider=google] { background: #fff; color: #4285F4; border: 1px solid #dadce0; }
+.auth-avatar[data-provider=apple] { background: #000; color: #fff; }
+.auth-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 90px; }
+.auth-caret { font-size: 9px; opacity: .7; }
+.auth-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 190px; background: #161922; border: 1px solid #3a4152; border-radius: 10px; padding: 6px; z-index: 300; box-shadow: 0 12px 30px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 2px; }
+.auth-menu button { text-align: left; background: transparent; border: 0; color: #e5e7eb; padding: 7px 8px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+.auth-menu button:hover { background: #232836; }
+.auth-menu-head { font-size: 11px; color: #9aa4b8; padding: 4px 8px 6px; border-bottom: 1px solid #2a2f3a; margin-bottom: 4px; word-break: break-all; }
+.auth-backdrop.open { display: grid; }
+.auth-card { width: 100%; max-width: 440px; max-height: calc(100vh - 32px); overflow-y: auto; background: #14171f; border: 1px solid #2f3543; border-radius: 14px; color: #e5e7eb; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+.auth-card-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #262b37; }
+.auth-title { font-weight: 700; font-size: 15px; }
+.auth-sub { font-size: 11px; color: #9aa4b8; }
+.auth-close { margin-left: auto; }
+.auth-card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.auth-provider { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.auth-provider.google { background: #fff; color: #1f1f1f; border-color: #dadce0; }
+.auth-provider.apple { background: #000; color: #fff; border-color: #3a3a3c; }
+.auth-note { font-size: 12px; color: #fbbf24; background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.3); border-radius: 8px; padding: 8px 10px; }
+.auth-oauth { border: 1px solid #2a2f3a; border-radius: 9px; padding: 8px 10px; }
+.auth-oauth summary { cursor: pointer; font-size: 12px; color: #cbd5e1; }
+.auth-label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #9aa4b8; margin-top: 8px; }
+.auth-label .input { width: 100%; }
+.auth-hint { font-size: 11px; color: #8b95a8; }
+.auth-divider { display: flex; align-items: center; gap: 8px; color: #8b95a8; font-size: 11px; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: #2a2f3a; }
+.auth-local { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.auth-projects { border-top: 1px solid #262b37; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.auth-projects-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.auth-projects-head .btn { margin-left: auto; }
+.auth-project { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #1a1e28; border-radius: 8px; margin-bottom: 4px; }
+.auth-project-main { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: 12px; }
+.auth-empty { font-size: 12px; color: #8b95a8; padding: 6px 0; }
+.auth-accounts { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 900px) {
+  .auth-name { max-width: 56px; }
+  .auth-local { grid-template-columns: 1fr; }
+  .bl-left { flex-wrap: wrap; }
+}
 </style>
 </head>
 <body data-skin="bandlab-dark">
@@ -1734,6 +1788,18 @@ body[data-skin="bandlab-dark"] .transport-bar { background: #15181f; }
       <button class="btn btn-sm btn-icon" id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
       <button class="btn btn-sm btn-icon" id="btnRedo" title="Redo (Ctrl+Shift+Z)">↷</button>
       <button class="btn btn-sm" id="btnSnapshots" title="Revision Snapshots">◷ Snapshots</button>
+      <div class="auth-slot" id="authSlot">
+        <button class="btn btn-sm btn-signin" id="btnSignIn" title="Sign in with Google, Apple or a Local Studio Account">Sign In</button>
+        <div class="auth-chip hidden" id="authChip" title="Account">
+          <button class="auth-chip-btn" id="btnAuthMenu" aria-haspopup="true"><span class="auth-avatar" id="authAvatar">G</span><span class="auth-name" id="authName">Guest</span><span class="auth-caret">▾</span></button>
+          <div class="auth-menu hidden" id="authMenu" role="menu">
+            <div class="auth-menu-head" id="authMenuHead"></div>
+            <button data-auth-action="projects" role="menuitem">📁 My Projects</button>
+            <button data-auth-action="oauth" role="menuitem">🔑 OAuth Setup</button>
+            <button data-auth-action="signout" role="menuitem">↩ Sign Out</button>
+          </div>
+        </div>
+      </div>
       <select class="select" id="selStudioSkin" title="Studio Skin">
         <option value="bandlab-dark">BandLab Dark</option>
         <option value="neon-carbon">Neon Carbon</option>
@@ -2129,13 +2195,19 @@ body[data-skin="bandlab-dark"] .transport-bar { background: #15181f; }
                 <option value="pop">Auto-Pitch: Pop</option>
                 <option value="hard">Auto-Pitch: Hard Trap</option>
               </select>
-              <select class="select" id="selHarmonizer" title="Smart Vocal Harmonizer">
+              <select class="select" id="selHarmonizer" title="Pitch-Shifted Vocal Harmonizer (AudioWorklet)">
                 <option value="off">Harmony: Off</option>
-                <option value="third">Harmony: +3rd</option>
-                <option value="fifth">Harmony: +5th</option>
-                <option value="octave">Harmony: Octave</option>
+                <option value="third">Harmony: +3rd (+4 st)</option>
+                <option value="fifth">Harmony: +5th (+7 st)</option>
+                <option value="octave">Harmony: Octave (+12 st)</option>
+                <option value="sub">Harmony: Sub (-12 st)</option>
+                <option value="dual">Harmony: Dual 3rd+5th</option>
                 <option value="choir">Harmony: Full Choir</option>
               </select>
+              <label class="pitch-ctl" title="Harmony Mix">Harm Mix <input type="range" id="rngHarmonyMix" min="0" max="100" value="35" /><span id="valHarmonyMix">35%</span></label>
+              <label class="pitch-ctl" title="Harmony Stereo Spread">Spread <input type="range" id="rngHarmonySpread" min="0" max="100" value="65" /><span id="valHarmonySpread">65%</span></label>
+              <label class="pitch-ctl" title="Auto-Tune Scale Lock: snap detected pitch to the project Key &amp; Scale"><input type="checkbox" id="chkScaleLock" checked /> Scale Lock</label>
+              <span class="badge badge-cyan" id="pitchEngineBadge">Pitch Engine: Loading</span>
             </div>
           </div>
 
@@ -3148,11 +3220,11 @@ const MASTER_PRESETS = {
 };
 
 const MIXER_CHANNELS = [
-  { id: 'drums',     name: 'Drums',      color: '#22d3ee', vol: 0.86, pan: 0,     revSend: 0.08, dlySend: 0.0 },
-  { id: 'bass',      name: '808 / Bass', color: '#f59e0b', vol: 0.84, pan: 0,     revSend: 0.0,  dlySend: 0.0 },
-  { id: 'keys',      name: 'Keys',       color: '#38bdf8', vol: 0.76, pan: -0.12, revSend: 0.22, dlySend: 0.10 },
-  { id: 'lead',      name: 'Lead Synth', color: '#a855f7', vol: 0.72, pan: 0.14,  revSend: 0.24, dlySend: 0.20 },
-  { id: 'pad',       name: 'Pad / Atm',  color: '#10b981', vol: 0.62, pan: 0,     revSend: 0.35, dlySend: 0.12 },
+  { id: 'drums',     name: 'Drums',      color: '#22d3ee', vol: 0.92, pan: 0,     revSend: 0.08, dlySend: 0.0 },
+  { id: 'bass',      name: '808 / Bass', color: '#f59e0b', vol: 0.7, pan: 0,     revSend: 0.0,  dlySend: 0.0 },
+  { id: 'keys',      name: 'Keys',       color: '#38bdf8', vol: 0.62, pan: -0.12, revSend: 0.22, dlySend: 0.10 },
+  { id: 'lead',      name: 'Lead Synth', color: '#a855f7', vol: 0.58, pan: 0.14,  revSend: 0.24, dlySend: 0.20 },
+  { id: 'pad',       name: 'Pad / Atm',  color: '#10b981', vol: 0.46, pan: 0,     revSend: 0.35, dlySend: 0.12 },
   { id: 'backing',   name: 'Backing',    color: '#60a5fa', vol: 0.82, pan: 0,     revSend: 0.0,  dlySend: 0.0 },
   { id: 'leadVocal', name: 'Lead Vox',   color: '#f43f5e', vol: 0.90, pan: 0,     revSend: 0.22, dlySend: 0.16 },
   { id: 'doubles',   name: 'Doubles',    color: '#fb7185', vol: 0.68, pan: -0.25, revSend: 0.28, dlySend: 0.18 },
@@ -3225,7 +3297,7 @@ function createDefaultState() {
     automation: { track: 'master', param: 'volume', curves: { 'master:volume': [{ x: 0, y: 0.85 }, { x: 1, y: 0.85 }] } },
     stems: { vocals: 100, drumsBass: 100, instruments: 100, airPerc: 100 },
     masterPreset: 'streaming',
-    masterFx: { ...MASTER_PRESETS.streaming },
+    masterFx: { ...MASTER_PRESETS.streaming, headroom: 0.7 },
     mixer,
     armedVocalLane: 'leadVocal',
     latencyMs: 35,
@@ -3534,6 +3606,7 @@ function triggerDrum(ctx, dest, lane, time, velLevel = 2) {
   if (lane === 'kick') {
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
+    g.gain.value = 0; // WaveShaper emits a small DC with no input; keep the voice silent until its scheduled start
     const drive = ctx.createWaveShaper();
     drive.curve = makeSaturationCurve(18);
     osc.type = 'sine';
@@ -3542,7 +3615,8 @@ function triggerDrum(ctx, dest, lane, time, velLevel = 2) {
     osc.frequency.exponentialRampToValueAtTime(36, time + 0.36);
     g.gain.setValueAtTime(0.0001, time);
     g.gain.linearRampToValueAtTime(0.95 * v, time + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0008, time + 0.42);
+    g.gain.exponentialRampToValueAtTime(0.0008, time + 0.34);
+    g.gain.setValueAtTime(0, time + 0.43);
     osc.connect(drive);
     drive.connect(g);
     g.connect(dest);
@@ -3552,11 +3626,13 @@ function triggerDrum(ctx, dest, lane, time, velLevel = 2) {
     // Click transient
     const clickOsc = ctx.createOscillator();
     const cg = ctx.createGain();
+    cg.gain.value = 0;
     clickOsc.type = 'triangle';
     clickOsc.frequency.setValueAtTime(920, time);
     clickOsc.frequency.exponentialRampToValueAtTime(120, time + 0.018);
-    cg.gain.setValueAtTime(0.35 * v, time);
+    cg.gain.setValueAtTime(0.48 * v, time);
     cg.gain.exponentialRampToValueAtTime(0.0008, time + 0.022);
+    cg.gain.setValueAtTime(0, time + 0.024);
     clickOsc.connect(cg);
     cg.connect(dest);
     clickOsc.start(time);
@@ -3584,7 +3660,7 @@ function triggerDrum(ctx, dest, lane, time, velLevel = 2) {
     hp.Q.value = 0.65;
     const ng = ctx.createGain();
     ng.gain.setValueAtTime(0.62 * v, time);
-    ng.gain.exponentialRampToValueAtTime(0.001, time + 0.19);
+    ng.gain.exponentialRampToValueAtTime(0.001, time + 0.15);
     noise.connect(hp);
     hp.connect(ng);
     ng.connect(dest);
@@ -3604,7 +3680,7 @@ function triggerDrum(ctx, dest, lane, time, velLevel = 2) {
       g.gain.exponentialRampToValueAtTime(0.08 * v, time + off + 0.009);
     });
     g.gain.setValueAtTime(0.62 * v, time + 0.032);
-    g.gain.exponentialRampToValueAtTime(0.001, time + 0.23);
+    g.gain.exponentialRampToValueAtTime(0.001, time + 0.18);
     noise.connect(bp);
     bp.connect(g);
     g.connect(dest);
@@ -3749,6 +3825,7 @@ function triggerSynthNote(ctx, dest, track, pitch, time, durSec, vel = 0.8, opts
     const lp = ctx.createBiquadFilter();
     const shaper = ctx.createWaveShaper();
     const g = ctx.createGain();
+    g.gain.value = 0; // silent before the note (the drive WaveShaper idles at a small DC)
 
     osc.type = 'triangle';
     sub.type = 'sine';
@@ -3763,10 +3840,14 @@ function triggerSynthNote(ctx, dest, track, pitch, time, durSec, vel = 0.8, opts
     lp.Q.value = 2.2;
     shaper.curve = makeSaturationCurve(opts.bassDrive || 25);
 
+    // Punchy 808 envelope: sharp attack, natural decay toward a controlled sustain (keeps crest / headroom)
     g.gain.setValueAtTime(0.0001, time);
-    g.gain.linearRampToValueAtTime(0.65 * vel, time + 0.008);
-    g.gain.setValueAtTime(0.55 * vel, time + Math.max(0.02, dur - 0.05));
-    g.gain.exponentialRampToValueAtTime(0.0008, time + dur + 0.08);
+    g.gain.linearRampToValueAtTime(0.72 * vel, time + 0.004);
+    const susT = Math.min(dur, 0.26);
+    g.gain.exponentialRampToValueAtTime(0.34 * vel, time + Math.max(0.03, susT));
+    if (dur > susT + 0.02) g.gain.setTargetAtTime(0.26 * vel, time + susT, 0.25);
+    g.gain.setTargetAtTime(0.0001, time + dur, 0.035);
+    g.gain.setValueAtTime(0, time + dur + 0.1);
 
     osc.connect(lp);
     sub.connect(lp);
@@ -4273,7 +4354,7 @@ function buildMasterChain(ctx, mFx) {
 
   // Headroom trim so the brickwall limiter only catches peaks (preserves crest / punch)
   const headroom = ctx.createGain();
-  headroom.gain.value = mFx.headroom ?? 0.8;
+  headroom.gain.value = mFx.headroom ?? 0.7;
 
   // Lookahead: delay the program so the limiter's fast attack catches transients
   const lookahead = ctx.createDelay(0.05);
@@ -4303,7 +4384,13 @@ function buildMasterChain(ctx, mFx) {
   headroom.connect(lookahead);
   lookahead.connect(limiter);
   limiter.connect(ceiling);
-  ceiling.connect(output);
+  // DC blocker: removes any residual offset (e.g. idle WaveShaper DC) so headroom/crest stay honest
+  const dcBlock = ctx.createBiquadFilter();
+  dcBlock.type = 'highpass';
+  dcBlock.frequency.value = 14;
+  dcBlock.Q.value = 0.707;
+  ceiling.connect(dcBlock);
+  dcBlock.connect(output);
 
   return { input, output, headroom, tape, eqLow, eqMid, eqHigh, glue, limiter, ceiling, lookahead, widthSideGains, widthOut };
 }
@@ -4537,11 +4624,186 @@ async function renderMixdownWav(state, buffers, mode = 'full', onProgress = () =
   return { blob, duration: rendered.duration, sampleRate: sr };
 }
 
+// ===== AudioWorklet dual-window Hann overlap-add granular pitch shifter (inline Blob URL, offline-capable) =====
+const PITCH_WORKLET_SOURCE = `
+class VspPitchShiftProcessor extends AudioWorkletProcessor {
+  static get parameterDescriptors() {
+    return [{ name: 'ratio', defaultValue: 1, minValue: 0.25, maxValue: 4, automationRate: 'k-rate' }];
+  }
+  constructor(options) {
+    super();
+    const o = (options && options.processorOptions) || {};
+    this.N = 16384;
+    this.mask = this.N - 1;
+    this.G = Math.max(512, Math.min(4096, o.grain || 2048));
+    this.bufL = new Float32Array(this.N);
+    this.bufR = new Float32Array(this.N);
+    this.w = 0;
+    this.phase = 0;
+    this.ratio = 1;
+  }
+  readAt(buf, delay) {
+    let p = this.w - delay;
+    p = ((p % this.N) + this.N) % this.N;
+    const i0 = Math.floor(p);
+    const fr = p - i0;
+    const a = buf[i0 & this.mask];
+    const b = buf[(i0 + 1) & this.mask];
+    return a + (b - a) * fr;
+  }
+  process(inputs, outputs, params) {
+    const out = outputs[0];
+    if (!out || !out.length) return true;
+    const inp = inputs[0] || [];
+    const inL = inp[0];
+    const inR = inp[1] || inL;
+    const oL = out[0];
+    const oR = out[1] || null;
+    const pr = params.ratio;
+    const G = this.G;
+    const n = oL.length;
+    for (let i = 0; i < n; i++) {
+      const l = inL ? inL[i] : 0;
+      const r = inR ? inR[i] : l;
+      this.bufL[this.w] = l;
+      this.bufR[this.w] = r;
+      const ratio = pr.length > 1 ? pr[i] : pr[0];
+      this.ratio += (ratio - this.ratio) * 0.02;
+      const p1 = this.phase;
+      const p2 = (this.phase + 0.5) % 1;
+      const win1 = 0.5 - 0.5 * Math.cos(2 * Math.PI * p1);
+      const win2 = 0.5 - 0.5 * Math.cos(2 * Math.PI * p2);
+      const d1 = 8 + p1 * G;
+      const d2 = 8 + p2 * G;
+      const sl = (this.readAt(this.bufL, d1) * win1 + this.readAt(this.bufL, d2) * win2);
+      oL[i] = sl;
+      if (oR) oR[i] = (this.readAt(this.bufR, d1) * win1 + this.readAt(this.bufR, d2) * win2);
+      this.phase += (1 - this.ratio) / G;
+      this.phase -= Math.floor(this.phase);
+      this.w = (this.w + 1) & this.mask;
+    }
+    return true;
+  }
+}
+registerProcessor('vsp-pitch-shift', VspPitchShiftProcessor);
+`;
+
+const workletReady = new WeakMap();
+function ensurePitchWorklet(ctx) {
+  if (!ctx || !ctx.audioWorklet || typeof AudioWorkletNode === 'undefined') return Promise.resolve(false);
+  if (workletReady.has(ctx)) return workletReady.get(ctx);
+  let url = null;
+  const p = (async () => {
+    try {
+      url = URL.createObjectURL(new Blob([PITCH_WORKLET_SOURCE], { type: 'application/javascript' }));
+      await ctx.audioWorklet.addModule(url);
+      return true;
+    } catch (e) {
+      console.warn('Pitch-shift AudioWorklet unavailable, using fallback:', e && e.message);
+      return false;
+    } finally {
+      if (url) setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+  })();
+  workletReady.set(ctx, p);
+  return p;
+}
+
+function createPitchShiftNode(ctx, grain = 2048) {
+  try {
+    const node = new AudioWorkletNode(ctx, 'vsp-pitch-shift', {
+      numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+      channelCount: 2, channelCountMode: 'explicit',
+      processorOptions: { grain }
+    });
+    return node;
+  } catch (e) {
+    return null;
+  }
+}
+
+const HARMONY_INTERVALS = {
+  off: [], third: [4], fifth: [7], octave: [12], sub: [-12], dual: [4, 7], choir: [4, 7]
+};
+
+// Attach pitch-correction (series, latency-compensated bypass) + 2 harmony voices (parallel).
+// dest = node the vocal chain output currently feeds (master input).
+function attachPitchTools(ctx, v, fx, dest) {
+  if (!v || v.pitch) return !!(v && v.pitch);
+  const corr = createPitchShiftNode(ctx, 2048);
+  if (!corr) return false;
+  try { v.output.disconnect(dest); } catch (e) { try { v.output.disconnect(); } catch (_) {} }
+  const sr = ctx.sampleRate;
+  const dryComp = ctx.createDelay(0.5);
+  dryComp.delayTime.value = 1024 / sr + 8 / sr + 128 / sr;
+  const dryBypass = ctx.createGain();
+  const corrWet = ctx.createGain();
+  const post = ctx.createGain();
+  v.output.connect(dryComp);
+  dryComp.connect(dryBypass);
+  dryBypass.connect(post);
+  v.output.connect(corr);
+  corr.connect(corrWet);
+  corrWet.connect(post);
+  post.connect(dest);
+  const voices = [];
+  for (let k = 0; k < 2; k++) {
+    const sh = createPitchShiftNode(ctx, 2400);
+    if (!sh) continue;
+    const g = ctx.createGain();
+    g.gain.value = 0;
+    const pan = ctx.createStereoPanner();
+    post.connect(sh);
+    sh.connect(g);
+    g.connect(pan);
+    pan.connect(dest);
+    voices.push({ sh, g, pan });
+  }
+  v.pitch = { corr, corrWet, dryBypass, dryComp, post, voices };
+  v.correctedOut = post;
+  applyPitchToolParams(ctx, v, fx || {});
+  return true;
+}
+
+function applyPitchToolParams(ctx, v, fx, state) {
+  if (!v || !v.pitch || !ctx) return;
+  const t = ctx.currentTime;
+  const on = !!(fx.retuneSpeed && fx.retuneSpeed !== 'off');
+  v.pitch.corrWet.gain.setTargetAtTime(on ? 1 : 0, t, 0.03);
+  v.pitch.dryBypass.gain.setTargetAtTime(on ? 0 : 1, t, 0.03);
+  const mode = fx.harmonizer || 'off';
+  const ivs = HARMONY_INTERVALS[mode] || [];
+  const mix = fx.harmonyMix ?? 0.35;
+  const spread = fx.harmonySpread ?? 0.65;
+  v.pitch.voices.forEach((vc, k) => {
+    const active = k < ivs.length;
+    const semis = active ? ivs[k] : 0;
+    const ratio = Math.pow(2, semis / 12);
+    const rp = vc.sh.parameters.get('ratio'); rp.cancelScheduledValues(t); rp.setTargetAtTime(ratio, t, 0.02); if (ctx.state !== 'running') rp.value = ratio;
+    let level = active ? mix : 0;
+    if (mode === 'choir' && active) level = mix * 0.9;
+    vc.g.gain.setTargetAtTime(level, t, 0.03);
+    const side = k === 0 ? -1 : 1;
+    vc.pan.pan.setTargetAtTime(ivs.length === 1 ? 0 : side * spread, t, 0.03);
+  });
+  // legacy shimmer stays silent when real shifters are active
+  if (v.harmMix && v.pitch.voices.length) v.harmMix.gain.setTargetAtTime(0, t, 0.02);
+}
+
 
 // ===== engine.js =====
 // Real-Time DAW Engine — Transport, Lookahead Scheduler, Mic/Recording, Pitch Monitor & Live Metering
 
 
+
+
+// Timeline clip helpers (direct clip editing). Returns the clip covering absolute bar, or undefined when the track has no clip list.
+function clipAtBar(state, trackId, bar) {
+  const list = state.timelineClips && state.timelineClips[trackId];
+  if (!list) return undefined;
+  return list.find((c) => bar >= c.start - 1e-6 && bar < c.start + c.length - 1e-6) || null;
+}
+function extraMixerId(t) { return t.mixerId || ('custom_' + t.id); }
 
 class StudioEngine {
   constructor(state, callbacks = {}) {
@@ -4631,12 +4893,15 @@ class StudioEngine {
     // Vocal FX Bus
     this.vocalFx = buildVocalFxChain(this.ctx, this.state.vocalFx, this.state.bpm, {});
     this.vocalFx.output.connect(this.master.input);
+    this.pitchWorkletState = 'pending';
+    this.setupPitchTools();
 
     // Backing Track Chain
     this.backingChain = buildBackingChain(this.ctx, this.state.backing.vocalRemover || 0);
 
     // Create channel strip buses with per-channel analysers
     const chIds = ['drums', 'bass', 'keys', 'lead', 'pad', 'backing', 'leadVocal', 'doubles', 'adlibs'];
+    this.customReturn = null;
     for (const id of chIds) {
       const gain = this.ctx.createGain();
       const pan = this.ctx.createStereoPanner();
@@ -4659,16 +4924,137 @@ class StudioEngine {
     return this.ctx;
   }
 
+
+  // ---------- Independent custom tracks (+ Add Track) ----------
+  syncCustomChannels() {
+    if (!this.ctx) return;
+    for (const t of this.state.extraTracks || []) this.ensureCustomChannel(extraMixerId(t));
+  }
+
+  ensureCustomChannel(id) {
+    if (!this.ctx || this.buses[id]) return this.buses[id];
+    if (!this.customReturn) {
+      // Shared send returns for custom tracks: plate reverb + tempo delay
+      const rev = this.ctx.createConvolver();
+      rev.buffer = createReverbIR(this.ctx, 'plate');
+      const revRet = this.ctx.createGain();
+      revRet.gain.value = 0.9;
+      rev.connect(revRet);
+      revRet.connect(this.master.input);
+      const dly = this.ctx.createDelay(2.0);
+      dly.delayTime.value = Math.min(1.9, delayDivToSeconds('1/8', this.state.bpm));
+      const fb = this.ctx.createGain();
+      fb.gain.value = 0.32;
+      const dRet = this.ctx.createGain();
+      dRet.gain.value = 0.8;
+      dly.connect(fb);
+      fb.connect(dly);
+      dly.connect(dRet);
+      dRet.connect(this.master.input);
+      this.customReturn = { rev, dly };
+    }
+    const gain = this.ctx.createGain();
+    const pan = this.ctx.createStereoPanner();
+    const an = this.ctx.createAnalyser();
+    an.fftSize = 256;
+    const revSend = this.ctx.createGain();
+    const dlySend = this.ctx.createGain();
+    revSend.gain.value = 0;
+    dlySend.gain.value = 0;
+    gain.connect(pan);
+    pan.connect(an);
+    an.connect(this.master.input);
+    pan.connect(revSend);
+    revSend.connect(this.customReturn.rev);
+    pan.connect(dlySend);
+    dlySend.connect(this.customReturn.dly);
+    this.buses[id] = { gain, pan, revSend, dlySend, custom: true };
+    this.analysers[id] = an;
+    return this.buses[id];
+  }
+
+  // ---------- AudioWorklet pitch correction + harmony ----------
+  async setupPitchTools() {
+    const ctx = this.ctx;
+    const ok = await ensurePitchWorklet(ctx);
+    if (!ok || this.ctx !== ctx) { this.pitchWorkletState = 'fallback'; return false; }
+    const attached = attachPitchTools(ctx, this.vocalFx, this.state.vocalFx, this.master.input);
+    this.pitchWorkletState = attached ? 'ready' : 'fallback';
+    if (typeof window !== 'undefined' && window.__refreshAllUI) { try { window.__refreshAllUI_badge?.(); } catch (e) {} }
+    const badge = typeof document !== 'undefined' ? document.getElementById('pitchEngineBadge') : null;
+    if (badge) badge.textContent = attached ? 'AudioWorklet Pitch Engine' : 'Pitch Engine: Fallback';
+    if (attached) this.startAutoTuneLoop();
+    return attached;
+  }
+
+  startAutoTuneLoop() {
+    if (this._autoTuneTimer) return;
+    this.autoTune = { detectedMidi: null, targetMidi: null, ratio: 1, clarity: 0 };
+    const buf = new Float32Array(2048);
+    this._autoTuneTimer = setInterval(() => {
+      try { this.autoTuneTick(buf); } catch (e) { /* analyser not ready */ }
+    }, 30);
+  }
+
+  autoTuneTick(buf) {
+    const v = this.vocalFx;
+    if (!this.ctx || !v || !v.pitch) return;
+    const fx = this.state.vocalFx;
+    const an = this.micAnalyser || null;
+    let src = an;
+    if (!src) {
+      if (!this._voxDetectAn) {
+        this._voxDetectAn = this.ctx.createAnalyser();
+        this._voxDetectAn.fftSize = 2048;
+        v.output.connect(this._voxDetectAn);
+      }
+      src = this._voxDetectAn;
+    }
+    src.getFloatTimeDomainData(buf);
+    const p = detectPitch(buf, this.ctx.sampleRate);
+    const at = this.autoTune;
+    const param = v.pitch.corr.parameters.get('ratio');
+    const t = this.ctx.currentTime;
+    if (!p) {
+      at.detectedMidi = null;
+      param.setTargetAtTime(1, t, 0.08);
+      return;
+    }
+    const detected = p.midi + p.cents / 100;
+    let target;
+    if (fx.scaleLock === false) target = Math.round(detected);
+    else target = snapToScale(Math.round(detected), this.state.key, this.state.scale);
+    let semis = target - detected;
+    semis = Math.max(-3, Math.min(3, semis));
+    const speed = { natural: 0.12, pop: 0.05, hard: 0.008 }[fx.retuneSpeed] ?? 0.12;
+    const ratio = Math.pow(2, semis / 12);
+    at.detectedMidi = detected;
+    at.targetMidi = target;
+    at.ratio = ratio;
+    at.clarity = p.clarity;
+    param.setTargetAtTime(fx.retuneSpeed && fx.retuneSpeed !== 'off' ? ratio : 1, t, speed);
+  }
+
+  applyPitchParams() {
+    if (this.ctx && this.vocalFx) applyPitchToolParams(this.ctx, this.vocalFx, this.state.vocalFx);
+  }
+
   applyAllMixerParams() {
     if (!this.ctx) return;
+    this.syncCustomChannels();
     const anySolo = Object.entries(this.state.mixer).some(([k, v]) => k !== 'master' && v.solo);
     for (const [id, bus] of Object.entries(this.buses)) {
       const ch = this.state.mixer[id];
-      if (!ch) continue;
+      if (!ch) {
+        if (id.startsWith('custom_')) bus.gain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.015);
+        continue;
+      }
       let g = ch.mute ? 0 : ch.vol;
       if (anySolo && !ch.solo) g = 0;
       bus.gain.gain.setTargetAtTime(g, this.ctx.currentTime, 0.015);
       bus.pan.pan.setTargetAtTime(ch.pan || 0, this.ctx.currentTime, 0.015);
+      if (bus.revSend) bus.revSend.gain.setTargetAtTime(g > 0 ? (ch.revSend ?? 0.15) : 0, this.ctx.currentTime, 0.02);
+      if (bus.dlySend) bus.dlySend.gain.setTargetAtTime(g > 0 ? (ch.dlySend ?? 0.1) : 0, this.ctx.currentTime, 0.02);
     }
     if (this.master) {
       const m = this.state.mixer.master;
@@ -4727,6 +5113,7 @@ class StudioEngine {
       v.cleanerNotch.gain.setTargetAtTime(fx.voiceCleaner ? -((fx.voiceCleanerAmt || 55) / 100) * 6.5 : 0, t, 0.02);
     }
     this.applyAmpParams();
+    this.applyPitchParams();
   }
 
   applyAmpParams() {
@@ -4893,6 +5280,14 @@ class StudioEngine {
     return { pattern: this.state.patterns.A, mutes: {}, sectionIndex: 0, totalBars };
   }
 
+
+  absoluteBarFor(bar) {
+    let total = 0;
+    for (const sec of this.state.arrangement || []) total += Math.max(1, sec.bars || 2);
+    if (!total) total = 4;
+    return ((bar % total) + total) % total;
+  }
+
   scheduleStep(step, bar, time) {
     const stepDur = (60 / this.state.bpm) / 4;
     const swingSec = step % 2 === 1 ? ((this.state.swing || 0) / 100) * (stepDur * 0.45) : 0;
@@ -4921,8 +5316,22 @@ class StudioEngine {
     }
 
     const { pattern, mutes, sectionIndex } = barCtx;
+    const absBar = this.absoluteBarFor(bar);
+    const clips = this.state.timelineClips;
+    const gate = (trackId) => {
+      if (!clips || !clips[trackId]) return { on: true, shift: 0 };
+      const c = clipAtBar(this.state, trackId, absBar + step / 16);
+      if (!c) return { on: false, shift: 0 };
+      return { on: true, shift: Math.round(((c.offset || 0) - c.start) * 16) };
+    };
+    const stepIn = (n, g, patLenSteps) => {
+      if (!g.shift) return n.step === step;
+      const local = (((step + g.shift) % 16) + 16) % 16;
+      return n.step === local;
+    };
     // Drums
-    if (!mutes.drums) {
+    const gDrums = gate('drums');
+    if (!mutes.drums && gDrums.on) {
       for (const [lane, steps] of Object.entries(pattern.drums)) {
         const vel = steps[step];
         if (vel > 0) triggerDrum(this.ctx, this.buses.drums.gain, lane, t, vel);
@@ -4931,9 +5340,11 @@ class StudioEngine {
     // Synths
     for (const tk of ['bass', 'keys', 'lead', 'pad']) {
       if (mutes[tk]) continue;
+      const gk = gate(tk);
+      if (!gk.on) continue;
       const notes = pattern.notes[tk] || [];
       for (const n of notes) {
-        if (n.step === step) {
+        if (stepIn(n, gk, 16)) {
           const dur = Math.max(1, n.len || 1) * stepDur;
           triggerSynthNote(this.ctx, this.buses[tk].gain, tk, n.pitch, t, dur, n.vel ?? 0.8, {
             leadTimbre: this.state.leadTimbre,
@@ -4990,6 +5401,24 @@ class StudioEngine {
         this.cb.onStep(step, bar, sectionIndex);
       }
     }, delayMs);
+    // Independent added tracks: each plays its source instrument through its own mixer strip
+    for (const ex of this.state.extraTracks || []) {
+      const mid = extraMixerId(ex);
+      const bus = this.ensureCustomChannel(mid);
+      if (!bus) continue;
+      const src = ['bass', 'keys', 'lead', 'pad'].includes(ex.source) ? ex.source : 'keys';
+      if (mutes[src]) continue;
+      const gx = gate(ex.id);
+      if (!gx.on) continue;
+      for (const n of pattern.notes[src] || []) {
+        if (stepIn(n, gx, 16)) {
+          const dur = Math.max(1, n.len || 1) * stepDur;
+          triggerSynthNote(this.ctx, bus.gain, src, n.pitch, t, dur, n.vel ?? 0.8, {
+            leadTimbre: this.state.leadTimbre, bassGlide: this.state.bassGlide, bassDrive: this.state.bassDrive
+          });
+        }
+      }
+    }
   }
 
   startAudioTrackSources() {
@@ -5584,6 +6013,8 @@ const engine = new StudioEngine(state, {
 window.__DAW__ = {
   getState: () => state,
   engine,
+  setState: (next) => { state = next; engine.state = next; },
+  refreshAll: () => refreshAllUI(),
   renderWav: async (mode = 'full') => {
     const res = await renderMixdownWav(state, engine.buffers, mode);
     lastExportResult = res;
@@ -5591,6 +6022,66 @@ window.__DAW__ = {
   },
   getLastExport: () => lastExportResult
 };
+
+
+// Unified refresh of every visible UI surface (used by Undo/Redo, project load, account switch)
+function refreshAllUI() {
+  try {
+    populateKeyScaleSelects();
+    renderGenrePresets();
+    renderDrumSequencer();
+    renderPianoRoll();
+    renderVocalLanes();
+    renderLyrics();
+    renderVocalFxRack();
+    renderMasterSuite();
+    renderMixerConsole();
+    renderArrangement();
+    renderYouTubeStage();
+    renderMpcAndKeyboard();
+    renderLooperGrid();
+    renderRevisions();
+    drawAutomationCurve();
+    drawWaveformPeaks($('backingWaveCanvas'), state.backing.peaks, '#38bdf8');
+    if ($('inputProjectName')) $('inputProjectName').value = state.projectName || 'Midnight Session';
+    if ($('inputProjectNameTop')) $('inputProjectNameTop').value = state.projectName || 'Midnight Session';
+    if ($('inputBpm')) $('inputBpm').value = state.bpm;
+    if ($('selStudioSkin')) $('selStudioSkin').value = state.skin || 'bandlab-dark';
+    document.body.setAttribute('data-skin', state.skin || 'bandlab-dark');
+    if ($('btnLoop')) $('btnLoop').classList.toggle('active', !!state.loop);
+    if ($('btnMetro')) $('btnMetro').classList.toggle('active', !!state.metronome);
+    if ($('lyricsEditor') && state.lyrics) $('lyricsEditor').value = state.lyrics.text || '';
+    syncPitchToolControls();
+    engine.applyAllMixerParams();
+    engine.applyVocalFxParams();
+    engine.applyMasterFxParams();
+    if (window.__BL__) { window.__BL__.renderHeaders(); window.__BL__.drawTimeline(); window.__BL__.syncClipBar?.(); }
+    if (window.__AUTH__) window.__AUTH__.refresh?.();
+  } catch (e) {
+    console.warn('refreshAllUI:', e && e.message);
+  }
+}
+
+function syncPitchToolControls() {
+  const fx = state.vocalFx;
+  if ($('selHarmonizer')) {
+    const want = fx.harmonizer || 'off';
+    if (![...$('selHarmonizer').options].some((o) => o.value === want)) {
+      const o = document.createElement('option'); o.value = want; o.textContent = 'Harmony: ' + want; $('selHarmonizer').appendChild(o);
+    }
+    $('selHarmonizer').value = want;
+  }
+  if ($('selRetuneSpeed')) $('selRetuneSpeed').value = fx.retuneSpeed || 'off';
+  if ($('rngHarmonyMix')) { $('rngHarmonyMix').value = Math.round((fx.harmonyMix ?? 0.35) * 100); if ($('valHarmonyMix')) $('valHarmonyMix').textContent = $('rngHarmonyMix').value + '%'; }
+  if ($('rngHarmonySpread')) { $('rngHarmonySpread').value = Math.round((fx.harmonySpread ?? 0.65) * 100); if ($('valHarmonySpread')) $('valHarmonySpread').textContent = $('rngHarmonySpread').value + '%'; }
+  if ($('chkScaleLock')) $('chkScaleLock').checked = fx.scaleLock !== false;
+  const badge = $('pitchEngineBadge');
+  if (badge) {
+    const stt = engine.pitchWorkletState;
+    badge.textContent = stt === 'ready' ? 'AudioWorklet Pitch Engine' : stt === 'fallback' ? 'Pitch Engine: Fallback' : 'Pitch Engine: Loading';
+  }
+}
+window.__refreshAllUI = refreshAllUI;
 
 // ---------------- VISUALIZERS ----------------
 // Interactive FabFilter-Style Graphic EQ Node Positions
@@ -6545,12 +7036,13 @@ function renderRevisions() {
 
 function renderMixerConsole() {
   const wrap = $('mixerConsole');
-  const all = [...MIXER_CHANNELS, { id: 'master', name: 'MASTER', color: '#22d3ee', isMaster: true }];
+  const customStrips = (state.extraTracks || []).map((t) => ({ id: t.mixerId || ('custom_' + t.id), name: t.name || 'Track', color: t.color || '#84cc16', custom: true }));
+  const all = [...MIXER_CHANNELS, ...customStrips, { id: 'master', name: 'MASTER', color: '#22d3ee', isMaster: true }];
   wrap.innerHTML = all.map(ch => {
     const st = state.mixer[ch.id] || { vol: 0.8, pan: 0, mute: false, solo: false };
     const db = st.vol <= 0.001 ? '-∞' : (20 * Math.log10(st.vol)).toFixed(1);
-    return '<div class="ch-strip ' + (ch.isMaster ? 'master-strip' : '') + '">' +
-      '<div class="ch-name" style="color:' + ch.color + '">' + ch.name + '</div>' +
+    return '<div class="ch-strip ' + (ch.isMaster ? 'master-strip' : '') + (ch.custom ? ' custom-strip' : '') + '" data-strip="' + ch.id + '">' +
+      '<div class="ch-name" style="color:' + ch.color + '">' + String(ch.name).replace(/</g, '&lt;') + '</div>' +
       '<div class="ch-fader-area">' +
         '<div class="ch-vu"><div class="ch-vu-fill" id="vu-' + ch.id + '"></div></div>' +
         '<input type="range" class="v-fader" min="0" max="125" value="' + Math.round(st.vol * 100) + '" data-chvol="' + ch.id + '" />' +
@@ -7027,6 +7519,10 @@ function bindEvents() {
 
   // Auto-Pitch Retune Speed, Vocal Harmonizer, Delay Div & Reverb Type
   if ($('selRetuneSpeed')) $('selRetuneSpeed').onchange = (e) => { state.vocalFx.retuneSpeed = e.target.value; engine.applyVocalFxParams(); showToast('Auto-Pitch: ' + e.target.value.toUpperCase()); };
+  if ($('rngHarmonyMix')) $('rngHarmonyMix').oninput = (e) => { state.vocalFx.harmonyMix = Number(e.target.value) / 100; if ($('valHarmonyMix')) $('valHarmonyMix').textContent = e.target.value + '%'; engine.applyVocalFxParams(); };
+  if ($('rngHarmonySpread')) $('rngHarmonySpread').oninput = (e) => { state.vocalFx.harmonySpread = Number(e.target.value) / 100; if ($('valHarmonySpread')) $('valHarmonySpread').textContent = e.target.value + '%'; engine.applyVocalFxParams(); };
+  if ($('chkScaleLock')) $('chkScaleLock').onchange = (e) => { state.vocalFx.scaleLock = e.target.checked; engine.applyVocalFxParams(); showToast('Auto-Tune Scale Lock: ' + (e.target.checked ? 'On (' + state.key + ')' : 'Off (chromatic)')); };
+  setTimeout(syncPitchToolControls, 1200);
   if ($('selHarmonizer')) $('selHarmonizer').onchange = (e) => { state.vocalFx.harmonizer = e.target.value; engine.applyVocalFxParams(); showToast('Vocal Harmonizer: ' + e.target.value.toUpperCase()); };
   if ($('selDelayDiv')) $('selDelayDiv').onchange = (e) => { state.vocalFx.delayDiv = e.target.value; engine.applyVocalFxParams(); };
   if ($('selRevType')) $('selRevType').onchange = (e) => { state.vocalFx.reverbType = e.target.value; engine.applyVocalFxParams(); };
@@ -7417,7 +7913,7 @@ initRenderAll();
   const RULER_H = 26;
 
   function allTracks() {
-    const extra = (st().extraTracks || []).map((t, i) => ({ id: t.id, name: t.name, icon: '🎵', color: t.color || EXTRA_COLORS[i % EXTRA_COLORS.length], kind: 'extra', source: t.source }));
+    const extra = (st().extraTracks || []).map((t, i) => ({ id: t.id, name: t.name, icon: '🎵', color: t.color || EXTRA_COLORS[i % EXTRA_COLORS.length], kind: 'extra', source: t.source, mixerId: t.mixerId || ('custom_' + t.id) }));
     return TRACKS.concat(extra);
   }
 
@@ -7465,7 +7961,7 @@ initRenderAll();
     const tracks = allTracks();
     col.innerHTML = '<div class="bl-ruler-spacer"><span>TRACKS</span><span>' + tracks.length + '</span></div>' +
       tracks.map((t) => {
-        const mixId = t.kind === 'extra' ? t.source : t.id;
+        const mixId = t.kind === 'extra' ? t.mixerId : t.id;
         const m = s.mixer[mixId] || { vol: 0.8, pan: 0 };
         const label = t.kind === 'extra' ? t.name : (s.trackNames && s.trackNames[t.id]) || t.name;
         const arm = t.kind === 'vocal' ? '<button class="bl-ms arm ' + (s.armedVocalLane === t.id ? 'active' : '') + '" data-arm="' + t.id + '" title="Arm for recording">R</button>' : '';
@@ -7527,10 +8023,20 @@ initRenderAll();
     const add = $('btnAddTrack');
     if (add) add.onclick = () => {
       const s2 = st();
+      window.__BL_UNDO__?.push();
       s2.extraTracks = s2.extraTracks || [];
       const n = s2.extraTracks.length;
       const sources = ['lead', 'pad', 'keys', 'bass'];
-      s2.extraTracks.push({ id: 'extra' + Date.now(), name: 'Track ' + (TRACKS.length + n + 1), color: EXTRA_COLORS[n % EXTRA_COLORS.length], source: sources[n % sources.length] });
+      const id = 'extra' + Date.now() + '_' + n;
+      const mixerId = 'custom_' + id;
+      const source = sources[n % sources.length];
+      s2.extraTracks.push({ id, mixerId, name: 'Track ' + (TRACKS.length + n + 1), color: EXTRA_COLORS[n % EXTRA_COLORS.length], source });
+      s2.mixer[mixerId] = { vol: 0.7, pan: n % 2 ? 0.2 : -0.2, mute: false, solo: false, revSend: 0.15, dlySend: 0.1, custom: true };
+      if (s2.timelineClips) s2.timelineClips[id] = deriveTrackClips({ id, kind: 'extra', source, name: 'Track' });
+      engine.ensureContext();
+      engine.ensureCustomChannel(mixerId);
+      engine.applyAllMixerParams();
+      daw.refreshAll?.();
       renderHeaders();
       drawTimeline();
     };
@@ -7557,6 +8063,131 @@ initRenderAll();
     }
   }
 
+
+  // ---------- Clip model (direct timeline clip editing) ----------
+  let clipRects = [];
+  function deriveTrackClips(t) {
+    const s = st();
+    const out = [];
+    if (t.kind === 'vocal' || t.kind === 'audio') {
+      const lane = t.kind === 'audio' ? null : s.vocalLanes[t.id];
+      const peaks = t.kind === 'audio' ? s.backing?.peaks : lane?.peaks;
+      if (peaks && peaks.length) {
+        const dur = t.kind === 'audio' ? (s.backing.duration || 0) : (lane.duration || 0);
+        const barSec = (60 / s.bpm) * 4;
+        const bars = totalBars();
+        out.push({ id: t.id + '_a0', start: 0, length: Math.max(1, Math.min(bars, dur ? dur / barSec : bars)), offset: 0, name: t.name });
+      }
+      return out;
+    }
+    const src = t.kind === 'extra' ? t.source : t.id;
+    sections().forEach((sec) => {
+      const pat = s.patterns[sec.pattern] || s.patterns.A;
+      let active = false;
+      if (src === 'drums') active = Object.values(pat.drums || {}).some((arr) => arr.some((v) => v > 0));
+      else active = (pat.notes?.[src] || []).length > 0;
+      if (!active) return;
+      out.push({ id: t.id + '_' + sec.id, start: sec.start, length: sec.bars, offset: sec.start, pattern: sec.pattern, name: sec.name + ' · ' + sec.pattern });
+    });
+    return out;
+  }
+  function clipsFor(t) {
+    const tc = st().timelineClips;
+    if (tc && tc[t.id]) return tc[t.id];
+    return deriveTrackClips(t);
+  }
+  function materializeClips() {
+    const s = st();
+    if (!s.timelineClips) s.timelineClips = {};
+    allTracks().forEach((t) => { if (!s.timelineClips[t.id]) s.timelineClips[t.id] = deriveTrackClips(t); });
+    return s.timelineClips;
+  }
+  function findClip(track, id) {
+    const list = materializeClips()[track] || [];
+    return list.find((c) => c.id === id);
+  }
+  const snapBeat = (b) => Math.round(b * 4) / 4;
+  let clipSeq = 1;
+  const newClipId = () => 'clip' + Date.now().toString(36) + '_' + (clipSeq++);
+
+  function ensureClipBar() {
+    let bar = $('blClipBar');
+    if (bar) return bar;
+    const wrap = $('blTimelineWrap');
+    if (!wrap) return null;
+    bar = document.createElement('div');
+    bar.id = 'blClipBar';
+    bar.className = 'bl-clip-bar hidden';
+    bar.innerHTML = '<span class="bl-clip-label" id="blClipLabel">Clip</span>' +
+      '<button class="btn btn-sm" data-clip-act="split" title="Split at Playhead (S)">✂ Split</button>' +
+      '<button class="btn btn-sm" data-clip-act="duplicate" title="Duplicate (Ctrl+D)">⧉ Duplicate</button>' +
+      '<button class="btn btn-sm btn-rose" data-clip-act="delete" title="Delete (Del)">🗑 Delete</button>';
+    wrap.appendChild(bar);
+    bar.addEventListener('pointerdown', (e) => e.stopPropagation());
+    bar.querySelectorAll('[data-clip-act]').forEach((b) => {
+      b.onclick = (e) => { e.stopPropagation(); clipAction(b.dataset.clipAct); };
+    });
+    return bar;
+  }
+  function syncClipBar() {
+    const bar = ensureClipBar();
+    if (!bar) return;
+    if (!ui.clip) { bar.classList.add('hidden'); return; }
+    const r = clipRects.find((c) => c.track === ui.clip.track && c.id === ui.clip.id);
+    if (!r) { ui.clip = null; bar.classList.add('hidden'); return; }
+    bar.classList.remove('hidden');
+    const t = allTracks().find((x) => x.id === ui.clip.track);
+    $('blClipLabel').textContent = (t ? t.name : 'Clip') + ' · bar ' + (r.start + 1) + ' · ' + r.length + ' bars';
+    const wrap = $('blTimelineWrap');
+    const left = Math.max(0, Math.min(r.x, (canvas.offsetWidth || 800) - 250));
+    bar.style.left = left + 'px';
+    bar.style.top = Math.max(0, r.y + r.h + 2) + 'px';
+    if (wrap && r.y + r.h + 34 > wrap.clientHeight + wrap.scrollTop) bar.style.top = Math.max(0, r.y - 32) + 'px';
+  }
+  function pushUndo() { window.__BL_UNDO__?.push(); }
+
+  function clipAction(act) {
+    if (!ui.clip) return false;
+    pushUndo();
+    const list = materializeClips()[ui.clip.track];
+    const idx = list.findIndex((c) => c.id === ui.clip.id);
+    if (idx < 0) return false;
+    const clip = list[idx];
+    if (act === 'delete') {
+      list.splice(idx, 1);
+      ui.clip = null;
+    } else if (act === 'duplicate') {
+      const copy = { ...clip, id: newClipId(), start: clip.start + clip.length, name: (clip.name || 'Clip') + ' copy' };
+      list.splice(idx + 1, 0, copy);
+      ui.clip = { track: ui.clip.track, id: copy.id };
+    } else if (act === 'split') {
+      let ph = playheadBars();
+      if (!engine.isPlaying && engine.currentBar != null && !ui.scrollBar) ph = engine.currentBar || 0;
+      let at = snapBeat(ph);
+      if (!(at > clip.start + 0.124 && at < clip.start + clip.length - 0.124)) at = snapBeat(clip.start + clip.length / 2);
+      if (!(at > clip.start + 0.124 && at < clip.start + clip.length - 0.124)) return false;
+      const right = { ...clip, id: newClipId(), start: at, length: clip.start + clip.length - at, offset: (clip.offset || 0) + (at - clip.start) };
+      clip.length = at - clip.start;
+      list.splice(idx + 1, 0, right);
+    }
+    window.__BL_UNDO__?.commit();
+    drawTimeline();
+    syncClipBar();
+    return true;
+  }
+
+  function hitClip(x, y) {
+    if (ui.clip) {
+      const sel = clipRects.find((r) => r.track === ui.clip.track && r.id === ui.clip.id);
+      if (sel && x >= sel.x && x <= sel.x + sel.w && y >= sel.y && y <= sel.y + sel.h) return sel;
+    }
+    for (let i = clipRects.length - 1; i >= 0; i--) {
+      const r = clipRects[i];
+      if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return r;
+    }
+    return null;
+  }
+
   // ---------- Timeline ----------
   const canvas = $('blTimeline');
   function pxPerBar() {
@@ -7572,6 +8203,7 @@ initRenderAll();
     const tracks = allTracks();
     const bars = totalBars();
     const ppb = pxPerBar();
+    clipRects = [];
     const rowH = ROW_H();
     const W = Math.ceil(bars * ppb) + 2;
     const H = RULER_H + tracks.length * rowH + 4;
@@ -7623,7 +8255,7 @@ initRenderAll();
       c.strokeStyle = '#22262f';
       c.beginPath(); c.moveTo(0, y + rowH - 0.5); c.lineTo(W, y + rowH - 0.5); c.stroke();
       const src = t.kind === 'extra' ? t.source : t.id;
-      const muted = !!s.mixer[src]?.mute;
+      const muted = t.kind === 'extra' ? !!s.mixer[t.mixerId]?.mute : !!s.mixer[src]?.mute;
 
       if (t.kind === 'vocal' || t.kind === 'audio') {
         const lane = t.kind === 'audio' ? null : s.vocalLanes[t.id];
@@ -7635,36 +8267,47 @@ initRenderAll();
           c.fillText(t.kind === 'audio' ? 'No backing track loaded' : 'Empty — arm & record', 8, y + rowH / 2);
           return;
         }
-        const dur = t.kind === 'audio' ? (s.backing.duration || 0) : (lane.duration || 0);
-        const barSec = (60 / s.bpm) * 4;
-        const clipBars = Math.max(1, Math.min(bars, dur ? dur / barSec : bars));
-        const x = 2, w = clipBars * ppb - 4;
-        drawClipBg(c, x, y + 4, w, rowH - 8, t.color, muted, ui.region === t.id + ':0');
-        drawWave(c, peaks, x + 3, y + 8, w - 6, rowH - 16, muted ? '#6b7280' : '#ffffff');
-        c.fillStyle = 'rgba(255,255,255,.9)';
-        c.font = 'bold 10px sans-serif';
-        c.fillText(t.kind === 'audio' ? (s.backing.fileName || 'Backing') : ((s.trackNames && s.trackNames[t.id]) || t.name), x + 6, y + 12);
+        const vclips = clipsFor(t);
+        vclips.forEach((clip) => {
+          const x = clip.start * ppb + 2, w = Math.max(3, clip.length * ppb - 4);
+          const selected = ui.clip && ui.clip.track === t.id && ui.clip.id === clip.id;
+          drawClipBg(c, x, y + 4, w, rowH - 8, t.color, muted, selected || ui.region === t.id + ':' + clip.start);
+          c.save(); c.beginPath(); c.rect(x, y + 4, w, rowH - 8); c.clip();
+          drawWave(c, peaks, x + 3, y + 8, w - 6, rowH - 16, muted ? '#6b7280' : '#ffffff');
+          c.fillStyle = 'rgba(255,255,255,.9)';
+          c.font = 'bold 10px sans-serif';
+          c.fillText(clip.name || (t.kind === 'audio' ? (s.backing.fileName || 'Backing') : ((s.trackNames && s.trackNames[t.id]) || t.name)), x + 6, y + 12);
+          c.restore();
+          if (selected) { c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(x + 2, y + 10, 3, rowH - 20); c.fillRect(x + w - 5, y + 10, 3, rowH - 20); }
+          clipRects.push({ track: t.id, id: clip.id, x, y: y + 4, w, h: rowH - 8, start: clip.start, length: clip.length, audio: true });
+        });
         return;
       }
 
-      secs.forEach((sec) => {
-        const pat = s.patterns[sec.pattern] || s.patterns.A;
-        const secMuted = !!(sec.mutes && sec.mutes[src]);
-        let active = false;
-        if (src === 'drums') active = Object.values(pat.drums || {}).some((arr) => arr.some((v) => v > 0));
-        else active = (pat.notes?.[src] || []).length > 0;
-        if (!active) return;
-        const x = sec.start * ppb + 2;
-        const w = sec.bars * ppb - 4;
-        const key = t.id + ':' + sec.start;
-        drawClipBg(c, x, y + 4, w, rowH - 8, t.color, muted || secMuted, ui.region === key);
-        if (src === 'drums') drawDrumPreview(c, pat.drums, x + 3, y + 14, w - 6, rowH - 22, sec.bars);
-        else drawNotePreview(c, pat.notes[src] || [], x + 3, y + 14, w - 6, rowH - 22, sec.bars);
+      const list = clipsFor(t);
+      list.forEach((clip) => {
+        const pat = s.patterns[clip.pattern || s.activePattern] || s.patterns.A;
+        const x = clip.start * ppb + 2;
+        const w = Math.max(3, clip.length * ppb - 4);
+        const selected = ui.clip && ui.clip.track === t.id && ui.clip.id === clip.id;
+        drawClipBg(c, x, y + 4, w, rowH - 8, t.color, muted, selected || ui.region === t.id + ':' + clip.start);
+        const offBars = (clip.offset || 0) - clip.start;
+        c.save();
+        c.beginPath(); c.rect(x, y + 4, w, rowH - 8); c.clip();
+        if (src === 'drums') drawDrumPreview(c, pat.drums, x + 3 - offBars * ppb, y + 14, (clip.length + Math.abs(offBars)) * ppb, rowH - 22, clip.length + Math.abs(offBars));
+        else drawNotePreview(c, pat.notes?.[src] || [], x + 3 - offBars * ppb, y + 14, (clip.length + Math.abs(offBars)) * ppb, rowH - 22, clip.length + Math.abs(offBars));
         if (w > 46) {
           c.fillStyle = 'rgba(255,255,255,.92)';
           c.font = 'bold 10px sans-serif';
-          c.fillText(sec.name + ' · ' + sec.pattern, x + 6, y + 11);
+          c.fillText(clip.name || t.name, x + 6, y + 11);
         }
+        c.restore();
+        if (selected) {
+          c.fillStyle = 'rgba(255,255,255,.85)';
+          c.fillRect(x + 2, y + 10, 3, rowH - 20);
+          c.fillRect(x + w - 5, y + 10, 3, rowH - 20);
+        }
+        clipRects.push({ track: t.id, id: clip.id, x, y: y + 4, w, h: rowH - 8, start: clip.start, length: clip.length });
       });
     });
 
@@ -7747,6 +8390,7 @@ initRenderAll();
 
   // timeline interaction: ruler click/drag sets loop region or moves playhead
   let drag = null;
+  let clipDrag = null;
   function barAt(e) {
     const rect = canvas.getBoundingClientRect();
     return Math.max(0, (e.clientX - rect.left) / pxPerBar());
@@ -7755,6 +8399,7 @@ initRenderAll();
     canvas.addEventListener('pointerdown', (e) => {
       const rect = canvas.getBoundingClientRect();
       const y = e.clientY - rect.top;
+      const x = e.clientX - rect.left;
       const bar = barAt(e);
       if (y <= RULER_H) {
         drag = { start: Math.floor(bar), moved: false };
@@ -7765,6 +8410,25 @@ initRenderAll();
       const idx = Math.floor((y - RULER_H) / ROW_H());
       const t = tracks[idx];
       if (!t) return;
+      const hit = hitClip(x, y);
+      if (hit) {
+        ui.clip = { track: hit.track, id: hit.id };
+        ui.selected = hit.track;
+        const edge = Math.min(8, hit.w / 3);
+        let mode = 'move';
+        if (x - hit.x <= edge) mode = 'resize-l';
+        else if (hit.x + hit.w - x <= edge) mode = 'resize-r';
+        clipDrag = { mode, track: hit.track, id: hit.id, startBar: bar, origStart: hit.start, origLen: hit.length, origOffset: null, moved: false, undoPushed: false };
+        canvas.setPointerCapture?.(e.pointerId);
+        document.querySelectorAll('.bl-th').forEach((r) => r.classList.toggle('selected', r.dataset.track === hit.track));
+        const info = $('blRegionInfo');
+        if (info) info.textContent = 'Clip selected: ' + t.name + ' · bar ' + (hit.start + 1);
+        drawTimeline();
+        syncClipBar();
+        return;
+      }
+      ui.clip = null;
+      syncClipBar();
       const sec = sections().find((sc) => bar >= sc.start && bar < sc.start + sc.bars);
       ui.region = t.id + ':' + (sec ? sec.start : 0);
       ui.selected = t.id;
@@ -7775,6 +8439,30 @@ initRenderAll();
       drawTimeline();
     });
     canvas.addEventListener('pointermove', (e) => {
+      if (clipDrag) {
+        const bar = barAt(e);
+        const delta = bar - clipDrag.startBar;
+        if (!clipDrag.moved && Math.abs(delta) * pxPerBar() < 3) return;
+        if (!clipDrag.undoPushed) { pushUndo(); clipDrag.undoPushed = true; materializeClips(); }
+        clipDrag.moved = true;
+        const clip = findClip(clipDrag.track, clipDrag.id);
+        if (!clip) return;
+        if (clipDrag.origOffset == null) clipDrag.origOffset = clip.offset || 0;
+        if (clipDrag.mode === 'move') {
+          clip.start = Math.max(0, snapBeat(clipDrag.origStart + delta));
+        } else if (clipDrag.mode === 'resize-r') {
+          clip.length = Math.max(0.25, snapBeat(clipDrag.origLen + delta));
+        } else if (clipDrag.mode === 'resize-l') {
+          const end = clipDrag.origStart + clipDrag.origLen;
+          const ns = Math.max(0, Math.min(end - 0.25, snapBeat(clipDrag.origStart + delta)));
+          clip.offset = clipDrag.origOffset + (ns - clipDrag.origStart);
+          clip.start = ns;
+          clip.length = end - ns;
+        }
+        drawTimeline();
+        syncClipBar();
+        return;
+      }
       if (!drag) return;
       const b = Math.floor(barAt(e));
       if (b !== drag.start) drag.moved = true;
@@ -7784,6 +8472,13 @@ initRenderAll();
       drawTimeline();
     });
     const endDrag = (e) => {
+      if (clipDrag) {
+        if (clipDrag.moved) window.__BL_UNDO__?.commit();
+        clipDrag = null;
+        drawTimeline();
+        syncClipBar();
+        return;
+      }
       if (!drag) return;
       if (!drag.moved) {
         // click on ruler: move playhead (when stopped) — stored as scrollBar
@@ -7794,7 +8489,8 @@ initRenderAll();
       drawTimeline();
     };
     canvas.addEventListener('pointerup', endDrag);
-    canvas.addEventListener('pointercancel', () => { drag = null; });
+    canvas.addEventListener('pointercancel', () => { drag = null; clipDrag = null; });
+    canvas.style.touchAction = 'none';
   }
 
   // ---------- Transport extras ----------
@@ -7875,6 +8571,10 @@ initRenderAll();
     }
   }
   setInterval(snapshotCheck, 700);
+  window.__BL_UNDO__ = {
+    push: () => { snapshotCheck(); },
+    commit: () => { snapshotCheck(); }
+  };
   function restore(json) {
     applying = true;
     const parsed = JSON.parse(json);
@@ -7890,10 +8590,13 @@ initRenderAll();
     engine.applyAllMixerParams();
     engine.applyVocalFxParams?.();
     engine.applyMasterFxParams?.();
+    ui.clip = null;
     renderHeaders();
     drawTimeline();
-    // ask existing UI to re-render lists by clicking nothing; call exposed refresh if any
     if (daw.refreshAll) daw.refreshAll();
+    renderHeaders();
+    drawTimeline();
+    syncClipBar();
     applying = false;
   }
   if ($('btnUndo')) $('btnUndo').onclick = () => {
@@ -7914,6 +8617,17 @@ initRenderAll();
     (e.shiftKey ? $('btnRedo') : $('btnUndo'))?.click();
   });
 
+
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    if (!ui.clip) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') { e.preventDefault(); clipAction('duplicate'); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); clipAction('delete'); return; }
+    if (e.key === 's' || e.key === 'S') { e.preventDefault(); e.stopImmediatePropagation(); clipAction('split'); return; }
+    if (e.key === 'Escape') { ui.clip = null; drawTimeline(); syncClipBar(); }
+  }, true);
+
   // loop region wrap
   const origSchedule = engine.scheduleStep.bind(engine);
   engine.scheduleStep = function (step, bar, time) {
@@ -7929,7 +8643,7 @@ initRenderAll();
   function tick() {
     const tracks = allTracks();
     tracks.forEach((t) => {
-      const id = t.kind === 'extra' ? t.source : t.id;
+      const id = t.kind === 'extra' ? t.mixerId : t.id;
       const an = engine.analysers && engine.analysers[id];
       const el = document.querySelector('[data-meter="' + id + '"]');
       if (!el) return;
@@ -7970,8 +8684,323 @@ initRenderAll();
   renderHeaders();
   drawTimeline();
   requestAnimationFrame(tick);
-  window.__BL__ = { drawTimeline, renderHeaders, ui };
+  window.__BL__ = { drawTimeline, renderHeaders, ui, syncClipBar, clipAction, clipsFor, materializeClips, getClipRects: () => clipRects.slice() };
+})();
+
+
+// ===== auth.js =====
+
+// ===== Account System — Google / Apple sign-in (when keys configured) + Local Studio Accounts with per-account projects =====
+(function () {
+  const daw = window.__DAW__;
+  if (!daw) return;
+  const $ = (id) => document.getElementById(id);
+  const K = {
+    google: 'vsp_oauth_google_client_id',
+    apple: 'vsp_oauth_apple_services_id',
+    appleRedirect: 'vsp_oauth_apple_redirect',
+    accounts: 'vsp_accounts_v1',
+    session: 'vsp_session_v1',
+    projects: (id) => 'vsp_projects_v1_' + id
+  };
+  const lsGet = (k, d = null) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+  const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
+  const readJson = (k, d) => { try { return JSON.parse(lsGet(k)) ?? d; } catch (e) { return d; } };
+
+  let session = readJson(K.session, null);
+
+  function toast(msg) {
+    const t = document.getElementById('toast') || document.querySelector('.toast');
+    if (t) { t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
+  }
+  function accounts() { return readJson(K.accounts, []); }
+  function saveAccounts(list) { lsSet(K.accounts, JSON.stringify(list)); }
+  function accountId(provider, email) {
+    return provider + '_' + String(email || 'guest').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  }
+  function upsertAccount(acc) {
+    const list = accounts().filter((a) => a.id !== acc.id);
+    list.push(acc);
+    saveAccounts(list);
+    return acc;
+  }
+
+  // ---------- UI state ----------
+  function initials(name) {
+    return String(name || '?').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || '?';
+  }
+  function refresh() {
+    const btn = $('btnSignIn'), chip = $('authChip');
+    if (!btn || !chip) return;
+    if (session) {
+      btn.classList.add('hidden');
+      chip.classList.remove('hidden');
+      $('authAvatar').textContent = initials(session.name);
+      $('authAvatar').dataset.provider = session.provider;
+      $('authName').textContent = session.name;
+      $('authMenuHead').textContent = session.name + ' · ' + (session.email || session.provider) + ' (' + session.provider + ')';
+    } else {
+      btn.classList.remove('hidden');
+      chip.classList.add('hidden');
+      $('authMenu').classList.add('hidden');
+    }
+    renderProjects();
+  }
+
+  function openModal(section) {
+    $('authModal').classList.add('open');
+    $('inputGoogleClientId').value = lsGet(K.google, '');
+    $('inputAppleServiceId').value = lsGet(K.apple, '');
+    $('inputAppleRedirect').value = lsGet(K.appleRedirect, '');
+    $('authProviderNote').classList.add('hidden');
+    $('authLocalNote').classList.add('hidden');
+    if (section === 'oauth') $('authOauthDetails').open = true;
+    if (section === 'projects') $('authProjects').scrollIntoView?.({ block: 'nearest' });
+    renderProjects();
+  }
+  function closeModal() { $('authModal').classList.remove('open'); }
+
+  function signIn(acc) {
+    session = { id: acc.id, name: acc.name, email: acc.email || '', provider: acc.provider, picture: acc.picture || '' };
+    upsertAccount(session);
+    lsSet(K.session, JSON.stringify(session));
+    refresh();
+    toast('Signed in as ' + session.name);
+  }
+  function signOut() {
+    session = null;
+    lsDel(K.session);
+    refresh();
+    toast('Signed out');
+  }
+
+  // ---------- Per-account projects ----------
+  function projects() { return session ? readJson(K.projects(session.id), []) : []; }
+  function saveProjects(list) { if (session) lsSet(K.projects(session.id), JSON.stringify(list)); }
+
+  function renderProjects() {
+    const list = $('authProjectList');
+    if (!list) return;
+    $('authProjectsOwner').textContent = session ? 'for ' + session.name : '(sign in to save projects)';
+    const ps = projects();
+    if (!session) list.innerHTML = '<div class="auth-empty">Sign in to save and load projects for your account.</div>';
+    else if (!ps.length) list.innerHTML = '<div class="auth-empty">No saved projects yet. Click “Save Current Project”.</div>';
+    else list.innerHTML = ps.map((p) => '<div class="auth-project" data-project="' + p.id + '"><div class="auth-project-main"><strong>' + String(p.name).replace(/</g, '&lt;') + '</strong><span class="auth-hint">' + new Date(p.savedAt).toLocaleString() + ' · ' + (p.state.bpm || '') + ' BPM · ' + (p.state.key || '') + '</span></div><button class="btn btn-sm" data-load-project="' + p.id + '">Load</button><button class="btn btn-sm btn-rose" data-del-project="' + p.id + '">Delete</button></div>').join('');
+    list.querySelectorAll('[data-load-project]').forEach((b) => { b.onclick = () => loadProject(b.dataset.loadProject); });
+    list.querySelectorAll('[data-del-project]').forEach((b) => { b.onclick = () => { saveProjects(projects().filter((p) => p.id !== b.dataset.delProject)); renderProjects(); toast('Project deleted'); }; });
+
+    const sw = $('authAccountSwitch');
+    const accs = accounts();
+    sw.innerHTML = accs.length ? '<span class="auth-hint">Switch account:</span>' + accs.map((a) => '<button class="btn btn-sm ' + (session && session.id === a.id ? 'active' : '') + '" data-switch-account="' + a.id + '">' + String(a.name).replace(/</g, '&lt;') + '</button>').join('') : '';
+    sw.querySelectorAll('[data-switch-account]').forEach((b) => {
+      b.onclick = () => { const a = accounts().find((x) => x.id === b.dataset.switchAccount); if (a) signIn(a); };
+    });
+  }
+
+  function saveCurrentProject() {
+    if (!session) { note('authLocalNote', 'Sign in first to save projects to an account.'); return; }
+    const st = daw.getState();
+    const list = projects();
+    const name = st.projectName || 'Untitled';
+    const existing = list.find((p) => p.name === name);
+    const entry = { id: existing ? existing.id : 'p' + Date.now(), name, savedAt: Date.now(), state: JSON.parse(JSON.stringify(st)) };
+    const next = list.filter((p) => p.id !== entry.id);
+    next.unshift(entry);
+    saveProjects(next);
+    renderProjects();
+    toast('Saved “' + name + '” to ' + session.name);
+  }
+
+  function loadProject(id) {
+    const p = projects().find((x) => x.id === id);
+    if (!p) return;
+    const st = daw.getState();
+    const parsed = JSON.parse(JSON.stringify(p.state));
+    Object.keys(st).forEach((k) => { if (!(k in parsed)) delete st[k]; });
+    Object.assign(st, parsed);
+    daw.engine.applyAllMixerParams();
+    if (window.__refreshAllUI) window.__refreshAllUI();
+    toast('Loaded “' + p.name + '”');
+    closeModal();
+  }
+
+  function note(id, msg) { const n = $(id); if (n) { n.textContent = msg; n.classList.remove('hidden'); } }
+
+  // ---------- External SDK loading ----------
+  const sdkPromises = {};
+  function loadScript(src) {
+    if (sdkPromises[src]) return sdkPromises[src];
+    sdkPromises[src] = new Promise((resolve) => {
+      const el = document.createElement('script');
+      el.src = src; el.async = true; el.defer = true;
+      el.onload = () => resolve(true);
+      el.onerror = () => { sdkPromises[src] = null; resolve(false); };
+      document.head.appendChild(el);
+      setTimeout(() => resolve(false), 8000);
+    });
+    return sdkPromises[src];
+  }
+  function decodeJwt(token) {
+    try {
+      const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      return JSON.parse(decodeURIComponent(atob(part).split('').map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
+    } catch (e) { return null; }
+  }
+
+  async function googleSignIn() {
+    const clientId = (lsGet(K.google, '') || '').trim();
+    if (!clientId) {
+      $('authOauthDetails').open = true;
+      note('authProviderNote', 'Google sign-in needs a Google Client ID. Add it under “Configure Google / Apple OAuth Keys” below, or use a Local Studio Account.');
+      $('inputGoogleClientId').focus();
+      return;
+    }
+    note('authProviderNote', 'Loading Google Identity Services…');
+    const ok = await loadScript('https://accounts.google.com/gsi/client');
+    if (!ok || !window.google?.accounts?.id) {
+      note('authProviderNote', 'Could not load Google Identity Services (offline?). Use a Local Studio Account instead.');
+      return;
+    }
+    try {
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: (resp) => {
+          const payload = decodeJwt(resp.credential) || {};
+          const email = payload.email || 'google-user';
+          signIn({ id: accountId('google', email), name: payload.name || email, email, provider: 'google', picture: payload.picture || '' });
+          closeModal();
+        }
+      });
+      const holder = document.createElement('div');
+      holder.id = 'gsiButtonHolder';
+      $('authProviderNote').classList.remove('hidden');
+      $('authProviderNote').textContent = 'Choose your Google account:';
+      $('authProviderNote').appendChild(holder);
+      window.google.accounts.id.renderButton(holder, { theme: 'filled_black', size: 'large', text: 'continue_with' });
+      window.google.accounts.id.prompt();
+    } catch (e) {
+      note('authProviderNote', 'Google sign-in failed: ' + (e && e.message));
+    }
+  }
+
+  async function appleSignIn() {
+    const serviceId = (lsGet(K.apple, '') || '').trim();
+    if (!serviceId) {
+      $('authOauthDetails').open = true;
+      note('authProviderNote', 'Apple sign-in needs an Apple Services ID. Add it under “Configure Google / Apple OAuth Keys” below, or use a Local Studio Account.');
+      $('inputAppleServiceId').focus();
+      return;
+    }
+    note('authProviderNote', 'Loading Apple Sign-In…');
+    const ok = await loadScript('https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js');
+    if (!ok || !window.AppleID?.auth) {
+      note('authProviderNote', 'Could not load Apple Sign-In JS (offline?). Use a Local Studio Account instead.');
+      return;
+    }
+    try {
+      window.AppleID.auth.init({
+        clientId: serviceId,
+        scope: 'name email',
+        redirectURI: (lsGet(K.appleRedirect, '') || (location.origin + location.pathname)),
+        usePopup: true
+      });
+      const res = await window.AppleID.auth.signIn();
+      const payload = decodeJwt(res?.authorization?.id_token) || {};
+      const email = payload.email || 'apple-user';
+      const nm = res?.user?.name ? [res.user.name.firstName, res.user.name.lastName].filter(Boolean).join(' ') : email;
+      signIn({ id: accountId('apple', email), name: nm || 'Apple User', email, provider: 'apple' });
+      closeModal();
+    } catch (e) {
+      note('authProviderNote', 'Apple sign-in was cancelled or failed.');
+    }
+  }
+
+  // ---------- Bind ----------
+  function bind() {
+    if (!$('btnSignIn')) return;
+    $('btnSignIn').onclick = () => openModal();
+    $('btnAuthClose').onclick = closeModal;
+    $('authModal').addEventListener('pointerdown', (e) => { if (e.target === $('authModal')) closeModal(); });
+    $('btnAuthMenu').onclick = (e) => { e.stopPropagation(); $('authMenu').classList.toggle('hidden'); };
+    document.addEventListener('click', (e) => { if (!e.target.closest('#authChip')) $('authMenu')?.classList.add('hidden'); });
+    $('authMenu').querySelectorAll('[data-auth-action]').forEach((b) => {
+      b.onclick = () => {
+        $('authMenu').classList.add('hidden');
+        const a = b.dataset.authAction;
+        if (a === 'signout') signOut();
+        else openModal(a);
+      };
+    });
+    $('btnGoogleSignIn').onclick = googleSignIn;
+    $('btnAppleSignIn').onclick = appleSignIn;
+    $('btnSaveOauth').onclick = () => {
+      lsSet(K.google, $('inputGoogleClientId').value.trim());
+      lsSet(K.apple, $('inputAppleServiceId').value.trim());
+      lsSet(K.appleRedirect, $('inputAppleRedirect').value.trim());
+      $('oauthStatus').textContent = 'Saved ✓';
+      setTimeout(() => { $('oauthStatus').textContent = ''; }, 2000);
+    };
+    $('btnLocalSignIn').onclick = () => {
+      const name = $('inputLocalName').value.trim();
+      const email = $('inputLocalEmail').value.trim();
+      if (!name && !email) { note('authLocalNote', 'Enter a name or email for your Local Studio Account.'); return; }
+      const em = email || (name.toLowerCase().replace(/\s+/g, '.') + '@local');
+      signIn({ id: accountId('local', em), name: name || em.split('@')[0], email: em, provider: 'local' });
+    };
+    $('btnGuestSignIn').onclick = () => signIn({ id: 'guest_studio', name: 'Guest Producer', email: 'guest@local', provider: 'guest' });
+    $('btnSaveAccountProject').onclick = saveCurrentProject;
+    refresh();
+  }
+  bind();
+
+  window.__AUTH__ = {
+    refresh, openModal, closeModal, signOut,
+    getSession: () => session,
+    getProjects: projects,
+    saveCurrentProject
+  };
 })();
 </script>
+
+  <!-- SIGN IN MODAL -->
+  <div class="modal-backdrop auth-backdrop" id="authModal" role="dialog" aria-modal="true" aria-label="Sign in">
+    <div class="auth-card">
+      <div class="auth-card-head">
+        <div class="brand-icon">VS</div>
+        <div><div class="auth-title" id="authModalTitle">Sign in to Vocal Studio Pro</div><div class="auth-sub">Save projects per account · works offline</div></div>
+        <button class="btn btn-sm btn-icon auth-close" id="btnAuthClose" aria-label="Close">✕</button>
+      </div>
+      <div class="auth-card-body">
+        <button class="auth-provider google" id="btnGoogleSignIn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.7 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7.7-6c-2.1 1.4-4.8 2.3-7.8 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>Continue with Google</span></button>
+        <button class="auth-provider apple" id="btnAppleSignIn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.78c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.13zM13.8 5.2c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.08 3.18 1.15.09 2.32-.58 3.03-1.45z"/></svg><span>Continue with Apple</span></button>
+        <div class="auth-note hidden" id="authProviderNote"></div>
+
+        <details class="auth-oauth" id="authOauthDetails">
+          <summary>⚙ Configure Google / Apple OAuth Keys</summary>
+          <label class="auth-label">Google Client ID<input class="input" id="inputGoogleClientId" placeholder="xxxxxxxx.apps.googleusercontent.com" autocomplete="off" /></label>
+          <label class="auth-label">Apple Services ID<input class="input" id="inputAppleServiceId" placeholder="com.example.vocalstudio.web" autocomplete="off" /></label>
+          <label class="auth-label">Apple Return URL (optional)<input class="input" id="inputAppleRedirect" placeholder="https://firemakesice.github.io/vocal-studio-pro/" autocomplete="off" /></label>
+          <div class="row" style="gap:6px;margin-top:6px;"><button class="btn btn-sm btn-primary" id="btnSaveOauth">Save Keys</button><span class="auth-hint" id="oauthStatus"></span></div>
+          <p class="auth-hint">Keys are stored only in this browser (localStorage). Real Google sign-in needs a free Google Cloud OAuth Web Client ID with this site as an authorized origin. Real Apple sign-in needs a paid Apple Developer Services ID.</p>
+        </details>
+
+        <div class="auth-divider"><span>or use a Local Studio Account</span></div>
+        <div class="auth-local">
+          <input class="input" id="inputLocalName" placeholder="Name" autocomplete="off" />
+          <input class="input" id="inputLocalEmail" type="email" placeholder="Email" autocomplete="off" />
+          <button class="btn btn-primary" id="btnLocalSignIn">Sign In Locally</button>
+          <button class="btn" id="btnGuestSignIn">👤 Guest Studio Profile</button>
+        </div>
+        <div class="auth-note hidden" id="authLocalNote"></div>
+
+        <div class="auth-projects" id="authProjects">
+          <div class="auth-projects-head"><strong>My Projects</strong><span class="auth-hint" id="authProjectsOwner"></span><button class="btn btn-sm btn-emerald" id="btnSaveAccountProject">💾 Save Current Project</button></div>
+          <div class="auth-project-list" id="authProjectList"></div>
+          <div class="auth-accounts" id="authAccountSwitch"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
