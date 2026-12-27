@@ -3143,7 +3143,8 @@ function deleteRevisionSnapshot(id) {
 // ===== state.js =====
 // Studio State, Presets, Arrangement Builder & Persistence
 
-const STORAGE_KEY = 'vocal_studio_pro_daw_v1';
+const STORAGE_KEY = 'vocal_studio_pro_daw_v2';
+const LEGACY_STORAGE_KEY = 'vocal_studio_pro_daw_v1';
 
 const VOCAL_PRESETS = {
   popLead: {
@@ -3264,9 +3265,9 @@ function createDefaultState() {
   mixer.master = { vol: 0.92, pan: 0, mute: false, solo: false };
 
   const state = {
-    projectName: 'Midnight Session',
+    projectName: 'Untitled Project',
     skin: 'bandlab-dark',
-    bpm: 140,
+    bpm: 120,
     key: 'C',
     scale: 'minor',
     swing: 8,
@@ -3281,14 +3282,14 @@ function createDefaultState() {
     leadTimbre: 'bell',
     bassGlide: 0.04,
     bassDrive: 28,
-    activeGenre: 'trap808',
+    activeGenre: '',
     patterns: {
       A: createEmptyPattern(),
       B: createEmptyPattern(),
       C: createEmptyPattern(),
       D: createEmptyPattern()
     },
-    arrangement: createDefaultArrangement(),
+    arrangement: [],
     vocalPreset: 'popLead',
     vocalFx: { ...VOCAL_PRESETS.popLead, retuneSpeed: 'natural', harmonizer: 'off', voiceCleaner: false, voiceCleanerAmt: 55 },
     amp: { model: 'off', overdrive: 20, phaser: 0, cabSim: true },
@@ -3330,13 +3331,12 @@ function createDefaultState() {
       queue: []
     },
     lyrics: {
-      text: '[Intro] [Soft]\n[Breath v] Turn the lights down, studio glowing\n808s rolling through the floor\n\n[Verse 1]\nLate night sessions on the console\nEvery frequency locked in key\nFrom the beat grid to the vocal booth\nWe make it sound like royalty\n\n[Chorus]\nHands up when the bassline hits\nCrystal clear vocals in the mix\nNo ceiling, no limit, we run the room\nVocal Studio Pro in full bloom',
+      text: '',
       autoScroll: true,
       fontSize: 18
     }
   };
 
-  applyGenrePresetToState(state, 'trap808');
   return state;
 }
 
@@ -3344,6 +3344,7 @@ function applyGenrePresetToState(state, presetId) {
   const p = GENRE_PRESETS[presetId];
   if (!p) return;
   state.activeGenre = presetId;
+  if (!state.arrangement || !state.arrangement.length) state.arrangement = createDefaultArrangement();
   state.bpm = p.bpm;
   state.key = p.key;
   state.scale = p.scale;
@@ -3408,6 +3409,7 @@ function saveStateToStorage(state) {
 
 function loadStateFromStorage() {
   try {
+    try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch {}
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
